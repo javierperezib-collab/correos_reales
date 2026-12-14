@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Despacho Real · Irene</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root { --primario: #7B1E26; --primario-oscuro: #4F1016; --acento: #C59B27; --acento-claro: #E5C76B; --papel: #FAF6EE; --tinta: #2B1810; --tinta-suave: #5A4236; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body { min-height: 100dvh; background: radial-gradient(circle at top, #5e151b 0%, #360a0e 100%); font-family: 'Crimson Text', Georgia, serif; color: var(--tinta); display: flex; align-items: center; justify-content: center; padding: 14px; }
+  .marco-exterior { width: 100%; max-width: 440px; background: var(--primario); padding: 8px; border-radius: 6px; box-shadow: 0 18px 45px rgba(0,0,0,0.55); border: 1px solid var(--acento-claro); }
+  .pergamino { background: var(--papel); border: 2px solid var(--acento); padding: 6px; border-radius: 3px; }
+  .marco-interior { border: 1px solid var(--primario); padding: 20px 18px 22px; text-align: center; position: relative; }
+  .cabecera { font-family: 'Cardo', serif; font-weight: 700; font-size: 11px; letter-spacing: 1.8px; color: var(--primario); text-transform: uppercase; }
+  .subcabecera { font-size: 11px; letter-spacing: 1px; color: var(--tinta-suave); margin-top: 3px; padding-bottom: 10px; border-bottom: 1px solid var(--acento); display: inline-block; }
+  .emblema { margin: 14px auto 6px; width: 68px; height: 68px; }
+  .lema { font-family: 'Cardo', serif; font-weight: 700; font-size: 10px; letter-spacing: 2.2px; color: var(--primario); margin-bottom: 14px; }
+  .para { font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--tinta-suave); }
+  .nombre { font-family: 'Cardo', serif; font-weight: 700; font-size: 28px; color: var(--primario-oscuro); margin: 2px 0 14px; }
+  .zona-rasca { position: relative; width: 100%; min-height: 215px; border: 1.5px solid var(--acento); border-radius: 6px; background: linear-gradient(135deg, #fffdf9 0%, #f5ecdc 100%); box-shadow: inset 0 2px 8px rgba(79,16,22,0.08); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 22px 18px; overflow: hidden; user-select: none; }
+  .mensaje-secreto { font-size: 18.5px; line-height: 1.45; color: var(--primario-oscuro); font-weight: 600; opacity: 0.22; transition: opacity 0.6s ease, transform 0.6s ease; transform: scale(0.97); }
+  .zona-rasca.revelado .mensaje-secreto { opacity: 1; transform: scale(1); }
+  .firma-real { margin-top: 12px; font-family: 'Cardo', serif; font-style: italic; font-size: 14px; color: var(--primario); opacity: 0; transition: opacity 0.8s ease 0.2s; }
+  .zona-rasca.revelado .firma-real { opacity: 1; }
+  canvas#scratchCanvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; transition: opacity 0.65s ease; }
+  canvas#scratchCanvas.oculto { opacity: 0; pointer-events: none; }
+  .instruccion { margin-top: 12px; font-size: 13.5px; color: var(--tinta-suave); font-style: italic; min-height: 20px; }
+  .pie { margin-top: 16px; padding-top: 10px; border-top: 1px solid rgba(197, 155, 39, 0.45); display: flex; justify-content: space-between; font-family: 'Cardo', serif; font-size: 10px; letter-spacing: 1.2px; color: var(--tinta-suave); }
+</style></head><body>
+  <div class="marco-exterior"><div class="pergamino"><div class="marco-interior">
+    <div class="cabecera">Cancillería Real de Oriente</div>
+    <div class="subcabecera">SS.MM. los Reyes Magos de Oriente</div>
+    <svg class="emblema" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17 100 C17 52 36 26 60 14 C84 26 103 52 103 100" fill="none" stroke="#C59B27" stroke-width="1.2"/>
+      <polygon points="60,14 65,31 84,31 69,41 74,58 60,48 46,58 51,41 36,31 55,31" fill="#C59B27" stroke="#7B1E26" stroke-width="1.4"/>
+      <circle cx="60" cy="38" r="3.5" fill="#7B1E26"/>
+      <polygon points="18,98 20,85 25,92 30,81 35,92 40,85 42,98" fill="#7B1E26" stroke="#C59B27" stroke-width="1"/>
+      <polygon points="45,98 47,82 53,90 60,77 67,90 73,82 75,98" fill="#7B1E26" stroke="#C59B27" stroke-width="1.1"/>
+      <polygon points="78,98 80,85 85,92 90,81 95,92 100,85 102,98" fill="#7B1E26" stroke="#C59B27" stroke-width="1"/>
+      <path d="M17 106 Q60 116 103 106" fill="none" stroke="#C59B27" stroke-width="1.2"/>
+    </svg>
+    <div class="lema">MAGIA, ESFUERZO E ILUSIÓN</div>
+    <div class="para">Despacho Real Exclusivo para</div>
+    <div class="nombre">Irene</div>
+    <div class="zona-rasca" id="zonaRasca">
+      <div class="mensaje-secreto">Nota personal autorizada por la Cancillería Real. Las cosas no pasan solas: para conseguirlas hay que salir a buscarlas, y tú ya estás en ello. No te deseo retos nuevos, te deseo que saques adelante todos los que ya tienes entre manos. Y aunque a veces pienses lo contrario, que no te quepa ninguna duda: estoy muy orgulloso de ti, y por mucho que veamos las cosas de forma distinta, cada éxito tuyo es mi mayor motivo de felicidad.</div>
+      <div class="firma-real">— Melchor, Gaspar y Baltasar —</div>
+      <canvas id="scratchCanvas"></canvas>
+    </div>
+    <div class="instruccion" id="instruccion">✨ Frota con el dedo la lámina de oro para descubrir tu mensaje</div>
+    <div class="pie"><span>REGISTRO: 06E27-04</span><span>ORIENTE · 2027</span></div>
+  </div></div></div>
+<script>
+(function() {
+  const zona = document.getElementById('zonaRasca');
+  const canvas = document.getElementById('scratchCanvas');
+  const info = document.getElementById('instruccion');
+  const ctx = canvas.getContext('2d');
+  let rascando = false, completado = false;
+  function initCanvas() {
+    const rect = zona.getBoundingClientRect();
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = rect.width * dpr; canvas.height = rect.height * dpr;
+    ctx.scale(dpr, dpr);
+    const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
+    grad.addColorStop(0, '#b8891e'); grad.addColorStop(0.28, '#e8ca72'); grad.addColorStop(0.55, '#c59b27'); grad.addColorStop(0.82, '#f0d788'); grad.addColorStop(1, '#a87b16');
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, rect.width, rect.height);
+    ctx.strokeStyle = 'rgba(255,255,255,0.18)'; ctx.lineWidth = 1;
+    for (let i = -rect.height; i < rect.width + rect.height; i += 10) { ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i + rect.height, rect.height); ctx.stroke(); }
+    ctx.strokeStyle = 'rgba(123, 30, 38, 0.45)'; ctx.lineWidth = 1.5; ctx.strokeRect(8, 8, rect.width - 16, rect.height - 16);
+    ctx.fillStyle = '#4F1016'; ctx.font = 'bold 15px Cardo, Georgia, serif'; ctx.textAlign = 'center';
+    ctx.fillText('✦ SELLO DE ORO DE ORIENTE ✦', rect.width / 2, rect.height / 2 - 6);
+    ctx.font = 'italic 14px Crimson Text, Georgia, serif'; ctx.fillText('Rasca aquí con el dedo', rect.width / 2, rect.height / 2 + 16);
+  }
+  function getPos(e) { const rect = canvas.getBoundingClientRect(); const t = e.touches ? e.touches[0] : e; return { x: t.clientX - rect.left, y: t.clientY - rect.top }; }
+  function rascar(e) {
+    if (!rascando || completado) return; e.preventDefault();
+    const pos = getPos(e); ctx.globalCompositeOperation = 'destination-out'; ctx.beginPath(); ctx.arc(pos.x, pos.y, 24, 0, Math.PI * 2); ctx.fill();
+    comprobarPorcentaje();
+  }
+  let ultimoCheck = 0;
+  function comprobarPorcentaje() {
+    const now = Date.now(); if (now - ultimoCheck < 180) return; ultimoCheck = now;
+    const img = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    let tr = 0; const total = img.length / 4;
+    for (let i = 3; i < img.length; i += 16) { if (img[i] < 128) tr++; }
+    if ((tr / (total / 4)) > 0.48 && !completado) {
+      completado = true; canvas.classList.add('oculto'); zona.classList.add('revelado');
+      info.textContent = '★ ¡Feliz Noche de Reyes! ★';
+      if (navigator.vibrate) navigator.vibrate([40, 30, 60]);
+    }
+  }
+  canvas.addEventListener('mousedown', (e) => { rascando = true; rascar(e); });
+  window.addEventListener('mouseup', () => { rascando = false; });
+  canvas.addEventListener('mousemove', rascar);
+  canvas.addEventListener('touchstart', (e) => { rascando = true; rascar(e); }, { passive: false });
+  canvas.addEventListener('touchend', () => { rascando = false; });
+  canvas.addEventListener('touchmove', rascar, { passive: false });
+  window.addEventListener('load', initCanvas); setTimeout(initCanvas, 120);
+})();
+</script></body></html>
