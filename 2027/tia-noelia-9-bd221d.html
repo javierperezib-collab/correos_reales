@@ -8,7 +8,7 @@
 <style>
   :root { --primario: #7B1E26; --primario-oscuro: #4F1016; --acento: #C59B27; --acento-claro: #E5C76B; --papel: #FAF6EE; --tinta: #2B1810; --tinta-suave: #5A4236; }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  body { min-height: 100dvh; background: radial-gradient(circle at top, #5e151b 0%, #360a0e 100%); font-family: 'Crimson Text', Georgia, serif; color: var(--tinta); display: flex; align-items: center; justify-content: center; padding: 14px; }
+  body { min-height: 100dvh; background: radial-gradient(circle at top, #5e151b 0%, #360a0e 100%); font-family: 'Crimson Text', Georgia, serif; color: var(--tinta); display: flex; align-items: flex-start; justify-content: center; padding: 24px 14px; }
   .marco-exterior { width: 100%; max-width: 440px; background: var(--primario); padding: 8px; border-radius: 6px; box-shadow: 0 18px 45px rgba(0,0,0,0.55); border: 1px solid var(--acento-claro); }
   .pergamino { background: var(--papel); border: 2px solid var(--acento); padding: 6px; border-radius: 3px; }
   .marco-interior { border: 1px solid var(--primario); padding: 20px 18px 22px; text-align: center; position: relative; }
@@ -18,13 +18,41 @@
   .lema { font-family: 'Cardo', serif; font-weight: 700; font-size: 10px; letter-spacing: 2.2px; color: var(--primario); margin-bottom: 14px; }
   .para { font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--tinta-suave); }
   .nombre { font-family: 'Cardo', serif; font-weight: 700; font-size: 28px; color: var(--primario-oscuro); margin: 2px 0 14px; }
-  .zona-rasca { position: relative; width: 100%; min-height: 215px; border: 1.5px solid var(--acento); border-radius: 6px; background: linear-gradient(135deg, #fffdf9 0%, #f5ecdc 100%); box-shadow: inset 0 2px 8px rgba(79,16,22,0.08); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 22px 18px; overflow: hidden; user-select: none; }
-  .mensaje-secreto { font-size: 18.5px; line-height: 1.45; color: var(--primario-oscuro); font-weight: 600; opacity: 0.22; transition: opacity 0.6s ease, transform 0.6s ease; transform: scale(0.97); }
-  .zona-rasca.revelado .mensaje-secreto { opacity: 1; transform: scale(1); }
-  .firma-real { margin-top: 12px; font-family: 'Cardo', serif; font-style: italic; font-size: 14px; color: var(--primario); opacity: 0; transition: opacity 0.8s ease 0.2s; }
-  .zona-rasca.revelado .firma-real { opacity: 1; }
-  canvas#scratchCanvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; transition: opacity 0.65s ease; }
+
+  .escena-real { position: relative; width: 100%; min-height: 245px; }
+  .zona-rasca { position: relative; width: 100%; min-height: 225px; border: 1.5px solid var(--acento); border-radius: 6px; background: linear-gradient(135deg, #fffdf9 0%, #f5ecdc 100%); box-shadow: inset 0 2px 8px rgba(79,16,22,0.08); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 22px 18px; overflow: hidden; user-select: none; transition: opacity 0.45s ease, transform 0.45s ease; }
+  .zona-rasca.fuera { opacity: 0; transform: scale(0.96); pointer-events: none; position: absolute; inset: 0; }
+  .mensaje-secreto { font-size: 18.5px; line-height: 1.45; color: var(--primario-oscuro); font-weight: 600; opacity: 0.22; }
+  canvas#scratchCanvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: grab; transition: opacity 0.55s ease; }
   canvas#scratchCanvas.oculto { opacity: 0; pointer-events: none; }
+
+  .sobre-wrap { display: none; padding-top: 26px; perspective: 900px; }
+  .sobre-wrap.activo { display: block; animation: entrarSobre 0.5s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes entrarSobre { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+  .sobre { position: relative; width: 100%; min-height: 195px; background: linear-gradient(160deg, var(--primario) 0%, var(--primario-oscuro) 100%); border: 1.5px solid var(--acento-claro); border-radius: 6px; box-shadow: 0 12px 26px rgba(43, 24, 16, 0.28); overflow: visible; }
+  .sobre-solapa { position: absolute; top: 0; left: 0; right: 0; height: 92px; background: var(--primario); clip-path: polygon(0 0, 100% 0, 50% 100%); border-bottom: 1px solid var(--acento); transform-origin: top center; transition: transform 0.7s cubic-bezier(.4,0,.2,1); z-index: 4; }
+  .sobre.abierto .sobre-solapa { transform: rotateX(-168deg); z-index: 1; }
+  .sobre-cuerpo { position: relative; z-index: 2; height: 195px; display: flex; align-items: flex-end; justify-content: center; padding: 14px; }
+  .sobre-etiqueta-txt { font-family: 'Cardo', serif; font-size: 10px; letter-spacing: 2px; color: var(--acento-claro); opacity: 0.85; transition: opacity 0.3s ease; }
+  .sobre.abierto .sobre-etiqueta-txt { opacity: 0; }
+  .lacre { position: absolute; top: 62px; left: 50%; transform: translateX(-50%); z-index: 5; width: 56px; height: 56px; border-radius: 50%; border: 2px solid var(--acento-claro); background: radial-gradient(circle at 35% 30%, #e5c76b, #9e1b24 62%, #4f1016 100%); color: #fffdf9; font-size: 20px; cursor: pointer; box-shadow: 0 6px 14px rgba(0,0,0,0.35); transition: transform 0.35s ease, opacity 0.35s ease; }
+  .sobre.abierto .lacre { transform: translateX(-50%) scale(0.2); opacity: 0; pointer-events: none; }
+
+  .carta-desplegable { position: relative; z-index: 3; margin: -155px 12px 12px; padding: 18px 16px; background: linear-gradient(180deg, #fffdf9 0%, var(--papel) 100%); border: 1px solid var(--acento); border-radius: 4px; transform: translateY(110px); opacity: 0; transition: transform 0.85s cubic-bezier(.16,1,.3,1) 0.35s, opacity 0.5s ease 0.35s; }
+  .sobre.abierto .carta-desplegable { transform: translateY(0); opacity: 1; z-index: 6; }
+  .carta-msg { font-size: 17.5px; line-height: 1.45; color: var(--primario-oscuro); font-weight: 600; }
+  .tasa-camellos { margin-top: 10px; padding-top: 8px; border-top: 1px dashed rgba(197, 155, 39, 0.6); font-size: 12.5px; color: var(--tinta-suave); }
+  .firma-real { margin-top: 10px; font-family: 'Cardo', serif; font-style: italic; font-size: 14px; color: var(--primario); }
+
+  .anexo-munich { margin-top: 12px; padding: 10px; border: 1px dashed var(--primario); border-radius: 4px; background: rgba(123, 30, 38, 0.05); text-align: left; }
+  .anexo-munich button { width: 100%; padding: 8px 10px; border: 1px solid var(--acento); background: var(--primario-oscuro); color: var(--acento-claro); font-family: 'Cardo', serif; letter-spacing: 1px; cursor: pointer; border-radius: 4px; font-size: 13px; }
+  .boarding-pass { display: none; margin-top: 10px; padding: 10px 12px; background: #fffdf9; border: 1.5px solid var(--acento); border-radius: 4px; }
+  .boarding-pass.visible { display: block; }
+  .bp-top { display: flex; justify-content: space-between; font-family: 'Cardo', serif; font-size: 10px; letter-spacing: 1.4px; color: var(--primario); font-weight: 700; }
+  .bp-ruta { font-family: 'Cardo', serif; font-size: 22px; font-weight: 700; color: var(--primario-oscuro); margin: 4px 0 2px; }
+  .bp-meta { font-size: 13px; font-weight: 600; color: var(--tinta); }
+  .bp-nota { font-size: 12px; font-style: italic; color: var(--tinta-suave); margin-top: 4px; }
+
   .instruccion { margin-top: 12px; font-size: 13.5px; color: var(--tinta-suave); font-style: italic; min-height: 20px; }
   .pie { margin-top: 16px; padding-top: 10px; border-top: 1px solid rgba(197, 155, 39, 0.45); display: flex; justify-content: space-between; font-family: 'Cardo', serif; font-size: 10px; letter-spacing: 1.2px; color: var(--tinta-suave); }
 </style></head><body>
@@ -43,26 +71,51 @@
     <div class="lema">MAGIA, ESFUERZO E ILUSIÓN</div>
     <div class="para">Despacho Real Exclusivo para</div>
     <div class="nombre">Tía Noelia</div>
-    <div class="zona-rasca" id="zonaRasca">
-      <div class="mensaje-secreto">MENCIÓN ESPECIAL A LA PRIMERA GUARDIA<br><br>Desde la Cancillería de Oriente hemos recibido noticias de que este año vuestra casa funciona con un horario muy particular. Las noches son más largas, el descanso se ha convertido en un pequeño lujo y hay un nuevo protagonista que, sin saber todavía hablar, parece tener bastante claro quién manda.<br><br>Sabemos que entre bostezos, pañales y algún que otro desvelo estás descubriendo una forma de felicidad que no se parece a ninguna otra. También que hay días en los que las horas parecen no terminar nunca y otros en los que te preguntas cómo ha podido crecer tanto alguien en tan poco tiempo.<br><br>Por eso, Sus Majestades quieren concederte una mención especial por esta primera gran aventura. Que no te falten la paciencia, las sonrisas y, puestos a pedir, alguna noche de sueño completo. Disfruta de cada descubrimiento, de cada mirada y de todas esas pequeñas cosas que hacen que esta etapa sea tan especial.<br><br>Y recuerda: las guardias de Oriente tienen turnos, pero las de mamá parecen no tener calendario. ¡Mucho ánimo, que lo estás haciendo genial!</div>
-      <div class="firma-real">— Melchor, Gaspar y Baltasar —</div>
-      <canvas id="scratchCanvas"></canvas>
+
+    <div class="escena-real" id="escenaReal">
+      <div class="zona-rasca" id="zonaRasca">
+        <div class="mensaje-secreto">MENCIÓN ESPECIAL A LA PRIMERA GUARDIA<br><br>Desde la Cancillería de Oriente hemos recibido noticias de que este año vuestra casa funciona con un horario muy particular. Las noches son más largas, el descanso se ha convertido en un pequeño lujo y hay un nuevo protagonista que, sin saber todavía hablar, parece tener bastante claro quién manda.<br><br>Sabemos que entre bostezos, pañales y algún que otro desvelo estás descubriendo una forma de felicidad que no se parece a ninguna otra. También que hay días en los que las horas parecen no terminar nunca y otros en los que te preguntas cómo ha podido crecer tanto alguien en tan poco tiempo.<br><br>Por eso, Sus Majestades quieren concederte una mención especial por esta primera gran aventura. Que no te falten la paciencia, las sonrisas y, puestos a pedir, alguna noche de sueño completo. Disfruta de cada descubrimiento, de cada mirada y de todas esas pequeñas cosas que hacen que esta etapa sea tan especial.<br><br>Y recuerda: las guardias de Oriente tienen turnos, pero las de mamá parecen no tener calendario. ¡Mucho ánimo, que lo estás haciendo genial!</div>
+        <canvas id="scratchCanvas"></canvas>
+      </div>
+
+      <div class="sobre-wrap" id="sobreWrap" aria-hidden="true">
+        <div class="sobre" id="sobre">
+          <div class="sobre-solapa"></div>
+          <div class="sobre-cuerpo">
+            <div class="sobre-etiqueta-txt">DESPACHO LACRADO · 06E27-9</div>
+          </div>
+          <button type="button" class="lacre" id="btnAbrirSobre" title="Romper lacre">
+            <span>✦</span>
+          </button>
+
+          <div class="carta-desplegable" id="cartaDesplegable">
+            <div class="carta-msg">MENCIÓN ESPECIAL A LA PRIMERA GUARDIA<br><br>Desde la Cancillería de Oriente hemos recibido noticias de que este año vuestra casa funciona con un horario muy particular. Las noches son más largas, el descanso se ha convertido en un pequeño lujo y hay un nuevo protagonista que, sin saber todavía hablar, parece tener bastante claro quién manda.<br><br>Sabemos que entre bostezos, pañales y algún que otro desvelo estás descubriendo una forma de felicidad que no se parece a ninguna otra. También que hay días en los que las horas parecen no terminar nunca y otros en los que te preguntas cómo ha podido crecer tanto alguien en tan poco tiempo.<br><br>Por eso, Sus Majestades quieren concederte una mención especial por esta primera gran aventura. Que no te falten la paciencia, las sonrisas y, puestos a pedir, alguna noche de sueño completo. Disfruta de cada descubrimiento, de cada mirada y de todas esas pequeñas cosas que hacen que esta etapa sea tan especial.<br><br>Y recuerda: las guardias de Oriente tienen turnos, pero las de mamá parecen no tener calendario. ¡Mucho ánimo, que lo estás haciendo genial!</div>
+            <div class="tasa-camellos">🐪 Tasa de camellos: 1 galleta + café decente</div>
+            <div class="firma-real">— Melchor, Gaspar y Baltasar —</div>
+            
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="instruccion" id="instruccion">✨ Frota con el dedo la lámina de oro para descubrir tu mensaje</div>
+
+    <div class="instruccion" id="instruccion">✨ Frota con el dedo la lámina de oro para descubrir tu sobre</div>
     <div class="pie"><span>REGISTRO: 06E27-9</span><span>ORIENTE · 2027</span></div>
   </div></div></div>
 <script>
 (function() {
   const zona = document.getElementById('zonaRasca');
   const canvas = document.getElementById('scratchCanvas');
+  const sobreWrap = document.getElementById('sobreWrap');
+  const sobre = document.getElementById('sobre');
   const info = document.getElementById('instruccion');
   const ctx = canvas.getContext('2d');
   let rascando = false, completado = false;
+
   function initCanvas() {
     const rect = zona.getBoundingClientRect();
     const dpr = window.devicePixelRatio || 1;
     canvas.width = rect.width * dpr; canvas.height = rect.height * dpr;
-    ctx.scale(dpr, dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
     grad.addColorStop(0, '#b8891e'); grad.addColorStop(0.28, '#e8ca72'); grad.addColorStop(0.55, '#c59b27'); grad.addColorStop(0.82, '#f0d788'); grad.addColorStop(1, '#a87b16');
     ctx.fillStyle = grad; ctx.fillRect(0, 0, rect.width, rect.height);
@@ -73,24 +126,88 @@
     ctx.fillText('✦ SELLO DE ORO DE ORIENTE ✦', rect.width / 2, rect.height / 2 - 6);
     ctx.font = 'italic 14px Crimson Text, Georgia, serif'; ctx.fillText('Rasca aquí con el dedo', rect.width / 2, rect.height / 2 + 16);
   }
+
   function getPos(e) { const rect = canvas.getBoundingClientRect(); const t = e.touches ? e.touches[0] : e; return { x: t.clientX - rect.left, y: t.clientY - rect.top }; }
+
   function rascar(e) {
     if (!rascando || completado) return; e.preventDefault();
-    const pos = getPos(e); ctx.globalCompositeOperation = 'destination-out'; ctx.beginPath(); ctx.arc(pos.x, pos.y, 24, 0, Math.PI * 2); ctx.fill();
+    const pos = getPos(e); ctx.globalCompositeOperation = 'destination-out'; ctx.beginPath(); ctx.arc(pos.x, pos.y, 30, 0, Math.PI * 2); ctx.fill();
     comprobarPorcentaje();
   }
+
   let ultimoCheck = 0;
   function comprobarPorcentaje() {
     const now = Date.now(); if (now - ultimoCheck < 180) return; ultimoCheck = now;
     const img = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
     let tr = 0; const total = img.length / 4;
     for (let i = 3; i < img.length; i += 16) { if (img[i] < 128) tr++; }
-    if ((tr / (total / 4)) > 0.48 && !completado) {
-      completado = true; canvas.classList.add('oculto'); zona.classList.add('revelado');
-      info.textContent = '★ ¡Feliz Noche de Reyes! ★';
+    if ((tr / (total / 4)) > 0.30 && !completado) {
+      completado = true;
+      canvas.classList.add('oculto');
+      zona.classList.add('fuera');
+      sobreWrap.classList.add('activo');
+      sobreWrap.setAttribute('aria-hidden', 'false');
+      info.textContent = '✉️ Toca el lacre dorado para abrir el sobre';
       if (navigator.vibrate) navigator.vibrate([40, 30, 60]);
+      lanzarConfetiReal();
     }
   }
+
+  function lanzarConfetiReal() {
+    const c = document.createElement('canvas');
+    c.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:99;';
+    document.body.appendChild(c);
+    const g = c.getContext('2d');
+    const dpr = window.devicePixelRatio || 1;
+    c.width = innerWidth * dpr; c.height = innerHeight * dpr;
+    g.scale(dpr, dpr);
+    const colores = ['#E5C76B', '#C59B27', '#7B1E26', '#FFFDF9'];
+    const piezas = Array.from({ length: 85 }, () => ({
+      x: innerWidth * (0.2 + Math.random() * 0.6),
+      y: innerHeight * 0.35,
+      vx: (Math.random() - 0.5) * 10,
+      vy: -4 - Math.random() * 7,
+      w: 5 + Math.random() * 6,
+      h: 3 + Math.random() * 4,
+      rot: Math.random() * Math.PI,
+      vr: (Math.random() - 0.5) * 0.25,
+      color: colores[Math.floor(Math.random() * colores.length)],
+      life: 1
+    }));
+    (function tick() {
+      g.clearRect(0, 0, innerWidth, innerHeight);
+      let vivas = 0;
+      for (const p of piezas) {
+        p.vy += 0.22; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life -= 0.012;
+        if (p.life <= 0) continue;
+        vivas++;
+        g.save();
+        g.globalAlpha = Math.max(0, p.life);
+        g.translate(p.x, p.y); g.rotate(p.rot);
+        g.fillStyle = p.color;
+        g.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        g.restore();
+      }
+      if (vivas) requestAnimationFrame(tick); else c.remove();
+    })();
+  }
+
+  const btnAbrir = document.getElementById('btnAbrirSobre');
+  if (btnAbrir) {
+    btnAbrir.addEventListener('click', () => {
+      sobre.classList.add('abierto');
+      info.textContent = '★ ¡Feliz Noche de Reyes! ★';
+      if (navigator.vibrate) navigator.vibrate(35);
+    });
+  }
+
+  const btnMunich = document.getElementById('btnMunich');
+  if (btnMunich) {
+    btnMunich.addEventListener('click', () => {
+      document.getElementById('boardingMunich').classList.toggle('visible');
+    });
+  }
+
   canvas.addEventListener('mousedown', (e) => { rascando = true; rascar(e); });
   window.addEventListener('mouseup', () => { rascando = false; });
   canvas.addEventListener('mousemove', rascar);
